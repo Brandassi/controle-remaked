@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06111f" />
+  <title>Controle do Dessalinizador</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="brand-block">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Sistema embarcado • Web Bluetooth
+        </div>
+
+        <div class="brand-line">
+          <img src="assets/logo tcc.png" alt="Logo do projeto" class="logo" />
+          <div>
+            <h1>Controle do Dessalinizador</h1>
+            <p class="subtitle">
+              Conecte ao módulo HC-08 e comande a bomba em uma interface mais limpa, premium e responsiva.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p>
+            Uma central visual para pareamento rápido, comando direto e feedback imediato de conexão.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button id="btnConnect" class="btn btn-primary">Conectar Bluetooth</button>
+          <button id="btnDisconnect" class="btn btn-secondary">Desconectar</button>
+        </div>
+      </div>
+
+      <aside class="status-panel" id="connectionCard">
+        <div class="status-topline">
+          <span class="status-badge">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="connectionState">Desconectado</span>
+          </span>
+          <span class="status-chip">HC-08</span>
+        </div>
+
+        <div class="status-main" id="status">Status: Desconectado</div>
+        <div class="device-name" id="deviceName">Nenhum dispositivo vinculado</div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-label">Comando</span>
+            <strong>LIGAR / DESLIGAR</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Modo</span>
+            <strong>BLE UART</strong>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel control-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Controle direto</p>
+            <h2>Operação da bomba</h2>
+          </div>
+          <span class="panel-note">Resposta imediata</span>
+        </div>
+
+        <div class="action-grid">
+          <button id="btnOn" class="action-btn action-on">LIGAR</button>
+          <button id="btnOff" class="action-btn action-off">DESLIGAR</button>
+        </div>
+
+        <p class="support-text">
+          O envio pode ser feito por texto completo ou por byte curto, conforme a configuração do dispositivo.
+        </p>
+      </section>
+
+      <section class="panel feature-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Experiência</p>
+            <h2>Feedback e usabilidade</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon">⚡</span>
+            <h3>Conexão rápida</h3>
+            <p>Fluxo direto para parear com o módulo e voltar ao controle com poucos cliques.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">🔔</span>
+            <h3>Resposta tátil</h3>
+            <p>Som e vibração opcionais para reforçar cada ação em desktop e mobile.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">🛡️</span>
+            <h3>Configuração avançada</h3>
+            <p>UUIDs editáveis para adaptar o painel a diferentes firmwares e módulos BLE.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel advanced-panel">
+        <details id="advanced">
+          <summary>
+            <span>Configurações avançadas</span>
+            <span class="summary-hint">UUIDs, texto e feedback</span>
+          </summary>
+
+          <div class="advanced-body">
+            <div class="field-grid">
+              <label>
+                <span>Service UUID (hex)</span>
+                <input id="serviceUuid" placeholder="FFE0" />
+              </label>
+              <label>
+                <span>Characteristic UUID (hex)</span>
+                <input id="charUuid" placeholder="FFE1" />
+              </label>
+            </div>
+
+            <p class="note">
+              Se não souber os valores, mantenha o padrão. Você pode inspecionar o dispositivo com o nRF Connect.
+            </p>
+
+            <div class="toggle-grid">
+              <label class="toggle">
+                <input type="checkbox" id="sendTextMode" />
+                <span>Enviar texto completo (ex: “LIGAR”)</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="enableSound" checked />
+                <span>Som de feedback</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="enableVibration" checked />
+                <span>Vibração (mobile)</span>
+              </label>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Interface web para controle Bluetooth do dessalinizador</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
